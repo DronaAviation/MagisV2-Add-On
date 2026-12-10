@@ -1,0 +1,303 @@
+{
+  "exportVersion": 2,
+  "exportedAt": "2026-12-05T06:32:21.656Z",
+  "id": "eb9c22b8-8f5b-4d26-b253-fe221301edfc",
+  "name": "LED_glow",
+  "description": "",
+  "board": "PrimusV5",
+  "language": "C++",
+  "blockCount": 24,
+  "createdAt": "2026-12-03T06:34:10.250Z",
+  "updatedAt": "2026-12-05T06:27:10.660Z",
+  "meta": {
+    "totalTimeSpent": 0
+  },
+  "workspacePayload": {
+    "blocklyJson": {
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "rx_config_func",
+            "id": "$weDt{fBP[?:]ohx_)F`",
+            "x": 40,
+            "y": 40,
+            "deletable": false,
+            "fields": {
+              "RX_MODE": "Rx_ESP"
+            }
+          },
+          {
+            "type": "pluto_on_start_loop",
+            "id": "]bvaV_`1SRAx$c2f/g;L",
+            "x": 40,
+            "y": 150,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "set_timer",
+                  "id": "w77f8W:fq_Z}S~sa=gL5",
+                  "fields": {
+                    "VAR": {
+                      "id": "7QRGDS.x!P8$7,?Q7W(/"
+                    }
+                  },
+                  "inputs": {
+                    "TIME": {
+                      "shadow": {
+                        "type": "timer_slider",
+                        "id": "C:-eRy_He?TgC@`0v0y%",
+                        "fields": {
+                          "TIME": 500
+                        }
+                      }
+                    },
+                    "REPEAT": {
+                      "shadow": {
+                        "type": "logic_boolean",
+                        "id": "4BWs%l5j+v(I4=`IJ~1S",
+                        "fields": {
+                          "BOOL": "TRUE"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "variables_set_int",
+                      "id": "U!o({TRuzIFE`OIS2l1Q",
+                      "fields": {
+                        "VAR": {
+                          "id": "-uJVW8tn+{ez+;G_F?Dv"
+                        }
+                      },
+                      "inputs": {
+                        "VALUE": {
+                          "block": {
+                            "type": "math_number",
+                            "id": "rDO;*`-yf%wip+n/mpw3",
+                            "fields": {
+                              "NUM": 1
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "Pin_10_x2",
+                          "id": "-.J?Y5q[VBag=/hPxz!H",
+                          "fields": {
+                            "NAME": "GPIO_1",
+                            "STATE": "STATE_HIGH"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_loop",
+            "id": "d.j:`Ch19yXTWVT}cyI*",
+            "x": 628,
+            "y": 150,
+            "deletable": false,
+            "fields": {
+              "LoopTime": 100
+            },
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "controls_if",
+                  "id": "3q[DEtj[(-yD_cE#{9Jt",
+                  "inputs": {
+                    "IF0": {
+                      "block": {
+                        "type": "timer_check",
+                        "id": "FGSPW;~xksIURTBgzgQ4",
+                        "fields": {
+                          "VAR": {
+                            "id": "7QRGDS.x!P8$7,?Q7W(/"
+                          }
+                        }
+                      }
+                    },
+                    "DO0": {
+                      "block": {
+                        "type": "controls_if",
+                        "id": "SIAx,$g7{5,YfA4ksc1r",
+                        "extraState": {
+                          "hasElse": true
+                        },
+                        "inputs": {
+                          "IF0": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": "!/^`F;$T_v`K!RCs!`-V",
+                              "fields": {
+                                "OP": "EQ"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "variables_get_int",
+                                    "id": "NU`Yah4ya;G5y9C?D8f7",
+                                    "fields": {
+                                      "VAR": {
+                                        "id": "-uJVW8tn+{ez+;G_F?Dv"
+                                      }
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "i-o#2B!wZ8?+z@zoj/Qb",
+                                    "fields": {
+                                      "NUM": 1
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "DO0": {
+                            "block": {
+                              "type": "Pin_10_x2",
+                              "id": "A+TO~}=e!pS]zx|/5Sn~",
+                              "fields": {
+                                "NAME": "GPIO_1",
+                                "STATE": "STATE_LOW"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "variables_set_int",
+                                  "id": "*D?`lu/zqD]d^:7O]~;;",
+                                  "fields": {
+                                    "VAR": {
+                                      "id": "-uJVW8tn+{ez+;G_F?Dv"
+                                    }
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "math_number",
+                                        "id": "[0/mYDN;L4z/$lFFlNKE",
+                                        "fields": {
+                                          "NUM": 0
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "ELSE": {
+                            "block": {
+                              "type": "Pin_10_x2",
+                              "id": "|JP9tD?K)nN3OL~zVVX^",
+                              "fields": {
+                                "NAME": "GPIO_1",
+                                "STATE": "STATE_HIGH"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "variables_set_int",
+                                  "id": "GDNNLN%r.2=+~]-x.^P^",
+                                  "fields": {
+                                    "VAR": {
+                                      "id": "-uJVW8tn+{ez+;G_F?Dv"
+                                    }
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "math_number",
+                                        "id": "A{Ah4}@/VRYb_qIDed!}",
+                                        "fields": {
+                                          "NUM": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "red_led_x2",
+                      "id": "K_W#5JVR5Y=dQV#7n10m",
+                      "fields": {
+                        "STATE": "ON"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "green_led_x2",
+                          "id": "X;Jg3Qiowq|ry~0kK*/s",
+                          "fields": {
+                            "STATE": "ON"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_on_stop_loop",
+            "id": "zkV+.{~e1!EJt*+J@j-{",
+            "x": 40,
+            "y": 490,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "reset_timer",
+                  "id": "bc$Mn:W(onw.,soqntc7",
+                  "fields": {
+                    "VAR": {
+                      "id": "7QRGDS.x!P8$7,?Q7W(/"
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "Pin_10_x2",
+                      "id": "ASg:3~^Ud!qWCK^,8nVY",
+                      "fields": {
+                        "NAME": "GPIO_1",
+                        "STATE": "STATE_LOW"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "variables": [
+        {
+          "name": "Light_On",
+          "id": "-uJVW8tn+{ez+;G_F?Dv",
+          "type": "int32_t"
+        },
+        {
+          "name": "Timer1",
+          "id": "7QRGDS.x!P8$7,?Q7W(/",
+          "type": "Interval"
+        }
+      ]
+    }
+  }
+}

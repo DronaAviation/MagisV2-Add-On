@@ -1,0 +1,165 @@
+{
+  "exportVersion": 2,
+  "exportedAt": "2026-12-05T06:04:43.107Z",
+  "id": "9fcab53d-d48a-4890-980b-b2f08db28923",
+  "name": "Buzz...Buzz....",
+  "description": "",
+  "board": "PrimusV5",
+  "language": "C++",
+  "blockCount": 11,
+  "createdAt": "2026-12-03T06:10:39.791Z",
+  "updatedAt": "2026-12-03T07:30:42.765Z",
+  "meta": {
+    "totalTimeSpent": 0
+  },
+  "workspacePayload": {
+    "blocklyJson": {
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "rx_config_func",
+            "id": "outuDt;ITpAiqi;oG-!_",
+            "x": 40,
+            "y": 40,
+            "deletable": false,
+            "fields": {
+              "RX_MODE": "Rx_ESP"
+            }
+          },
+          {
+            "type": "pluto_on_start_loop",
+            "id": "}=#$XG{KtxC99LdDO(3V",
+            "x": 40,
+            "y": 150,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "set_timer",
+                  "id": "_.tQ%G^Z)=0hiPru~4-%",
+                  "fields": {
+                    "VAR": {
+                      "id": "GnY)c:^Ipe3pGY:az)pr"
+                    }
+                  },
+                  "inputs": {
+                    "TIME": {
+                      "shadow": {
+                        "type": "timer_slider",
+                        "id": "h{#IOY-GiD_1Z*)wP6.X",
+                        "fields": {
+                          "TIME": 1000
+                        }
+                      }
+                    },
+                    "REPEAT": {
+                      "shadow": {
+                        "type": "logic_boolean",
+                        "id": "Aco^ES8E6?%lHm?%:+Ao",
+                        "fields": {
+                          "BOOL": "TRUE"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "Pin_10_x2",
+                      "id": "KQQIe(w;{mjkg9|kMv6^",
+                      "fields": {
+                        "NAME": "GPIO_1",
+                        "STATE": "STATE_LOW"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_loop",
+            "id": "^zld375HU=xcQf~J.u0$",
+            "x": 636,
+            "y": 150,
+            "deletable": false,
+            "fields": {
+              "LoopTime": 100
+            },
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "controls_if",
+                  "id": "Rp[v2xJ.:1gO1nR$:P!m",
+                  "extraState": {
+                    "hasElse": true
+                  },
+                  "inputs": {
+                    "IF0": {
+                      "block": {
+                        "type": "timer_check",
+                        "id": "D`p7Na[]Fb}t}mikW]]l",
+                        "fields": {
+                          "VAR": {
+                            "id": "GnY)c:^Ipe3pGY:az)pr"
+                          }
+                        }
+                      }
+                    },
+                    "DO0": {
+                      "block": {
+                        "type": "Pin_10_x2",
+                        "id": "stxC$#)Qi/UZ{7z*e?,?",
+                        "fields": {
+                          "NAME": "GPIO_1",
+                          "STATE": "STATE_HIGH"
+                        }
+                      }
+                    },
+                    "ELSE": {
+                      "block": {
+                        "type": "Pin_10_x2",
+                        "id": ".gVH5.i=ibo|6Zv@-K2D",
+                        "fields": {
+                          "NAME": "GPIO_1",
+                          "STATE": "STATE_LOW"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_on_stop_loop",
+            "id": "zI3Y1|GN]96#qkJQ5AYe",
+            "x": 40,
+            "y": 422,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "reset_timer",
+                  "id": "i3Pu2GOU9I{8d|:}xz5O",
+                  "fields": {
+                    "VAR": {
+                      "id": "GnY)c:^Ipe3pGY:az)pr"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "variables": [
+        {
+          "name": "Timer1",
+          "id": "GnY)c:^Ipe3pGY:az)pr",
+          "type": "Interval"
+        }
+      ]
+    }
+  }
+}

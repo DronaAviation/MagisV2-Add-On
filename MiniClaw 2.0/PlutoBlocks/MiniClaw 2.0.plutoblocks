@@ -1,0 +1,151 @@
+{
+  "exportVersion": 2,
+  "exportedAt": "2026-12-07T07:20:44.176Z",
+  "id": "20870ac5-e884-425c-a380-a0037c8ec5f3",
+  "name": "MiniClaw",
+  "description": "",
+  "board": "PrimusV5",
+  "language": "C++",
+  "blockCount": 10,
+  "createdAt": "2026-12-03T11:20:39.244Z",
+  "updatedAt": "2026-12-07T07:07:16.353Z",
+  "meta": {
+    "totalTimeSpent": 0
+  },
+  "workspacePayload": {
+    "blocklyJson": {
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "rx_config_func",
+            "id": "c!HoeG[g9{.C?Yu7@vbS",
+            "x": 40,
+            "y": 40,
+            "deletable": false,
+            "fields": {
+              "RX_MODE": "Rx_ESP"
+            }
+          },
+          {
+            "type": "pluto_on_start_loop",
+            "id": "?g42b^bTxFO@3rM%*3Y4",
+            "x": 40,
+            "y": 150,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "set_servo_x2",
+                  "id": "Ba[kMIZO+^Hw.^jSbSaJ",
+                  "fields": {
+                    "read_pwm": "PWM_1"
+                  },
+                  "inputs": {
+                    "pwm": {
+                      "shadow": {
+                        "type": "servo_pwm",
+                        "id": "#tlJ|/VFgvV*k,CM+J8r",
+                        "fields": {
+                          "pwm": 1000
+                        }
+                      },
+                      "block": {
+                        "type": "math_number",
+                        "id": "nrgFU#)IW~=Y0-Z`4lkW",
+                        "fields": {
+                          "NUM": 1600
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "pluto_monitor_print_x2",
+                      "id": "eB!t9tWI([y5K(x0k:Sc",
+                      "inputs": {
+                        "TEXT0": {
+                          "shadow": {
+                            "type": "pluto_monitor_print_x2_text_shadow",
+                            "id": ".q{%^6_z+!?-x-ApW/s`",
+                            "fields": {
+                              "TEXT": "ON"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_loop",
+            "id": "}cBfBLO?b8_,~OErHCg2",
+            "x": 454,
+            "y": 150,
+            "deletable": false,
+            "fields": {
+              "LoopTime": 100
+            }
+          },
+          {
+            "type": "pluto_on_stop_loop",
+            "id": "BcQ/Fm:gwJ/;kuivm5g0",
+            "x": 40,
+            "y": 426,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "set_servo_x2",
+                  "id": "7OJTrRj#9pUMk]hB_,AL",
+                  "fields": {
+                    "read_pwm": "PWM_1"
+                  },
+                  "inputs": {
+                    "pwm": {
+                      "shadow": {
+                        "type": "servo_pwm",
+                        "id": "$0Mz^DH~PzO4/;Ba@fFo",
+                        "fields": {
+                          "pwm": 1000
+                        }
+                      },
+                      "block": {
+                        "type": "math_number",
+                        "id": "G`S(!!IsMLh/kqPmYSp[",
+                        "fields": {
+                          "NUM": 1000
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "pluto_monitor_print_x2",
+                      "id": "@NbrhJ:3,;Z?i:9O_#WH",
+                      "inputs": {
+                        "TEXT0": {
+                          "shadow": {
+                            "type": "pluto_monitor_print_x2_text_shadow",
+                            "id": "R9=`)@DuhzR9=,Q~7P6(",
+                            "fields": {
+                              "TEXT": "OFF"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "variables": []
+    }
+  }
+}

@@ -1,32 +1,47 @@
 # MagisV2-Add-On
 
-This repository provides example code and prebuilt firmware (.hex) files for external modules (Add-Ons) compatible with the MagisV2 drone firmware.  
+This repository provides example programs for external modules (Add-Ons) compatible with the MagisV2 drone firmware.  
 Add-Ons include sensor modules, motor modules, and other peripheral extensions that enhance MagisV2-powered drones.
+
+Every add-on comes with source code for PlutoIDE, and most also come with a block program for PlutoBlocks.  
+Prebuilt firmware (.hex) files for all add-ons are published on the [Releases](https://github.com/DronaAviation/MagisV2-Add-On/releases) page.
 
 ---
 
 ## Add-On Project Codes
 
-Each add-on has a unique 8-character project identifier with prefix **X2-**.
+Each add-on has a unique 8-character project code with prefix **X2_**. The same code names its firmware file.
 
-| Add-On Name | Project Code |
-|-------------|--------------|
-| MiniClaw 2.0 | X2_MCLAW |
-| LaserTag | X2_LASRT |
-| GasSense-2 | X2_GS002 |
-| GasSense-135 | X2_GS135 |
-| GasSense-06 | X2_GS006 |
-| FlameSense | X2_FLMSN |
-| IRShield | X2_IRSHD |
-| SkyBanner | X2_SKYBN |
-| AudioSense | X2_AUDSN |
-| LightSense | X2_LGTSN |
-| X-Ranging | X2_XRANG |
-| X-Hybrid | X2_XHYBD |
-| GlowLite | X2_GLITE |
-| Hooter | X2_HOOTR |
-| PlutoGlow | X2_PGLOW |
-| PPM Receiver  | X2_RxPPM |
+| Add-On Name | Project Code | PlutoBlocks Program |
+|-------------|--------------|---------------------|
+| MiniClaw 2.0 | X2_MCLAW | Yes |
+| LaserTag | X2_LASRT | Yes |
+| GasSense-2 | X2_GS002 | Yes |
+| GasSense-135 | X2_GS135 | Yes |
+| GasSense-06 | X2_GS006 | Yes |
+| FlameSense | X2_FLMSN | Yes |
+| IRShield | X2_IRSHD | Yes |
+| SkyBanner | X2_SKYBN | — |
+| AudioSense | X2_AUDSN | Yes |
+| LightSense | X2_LGTSN | Yes |
+| X-Ranging | X2_XRANG | — |
+| X-Hybrid | X2_XHYBD | — |
+| GlowLite | X2_GLITE | Yes |
+| Hooter | X2_HOOTR | Yes |
+| RC Connect | X2_RxPPM | — |
+| UVSense | X2_UVSEN | — |
+
+Each add-on's folder is named after the add-on, except IRShield, whose folder is `IR_sensor`.
+
+---
+
+## Firmware Files
+
+Firmware files on the Releases page are named `<Project Code>_<version>.hex`.  
+For example, `X2_LASRT_4.0.0.hex` is the LaserTag firmware for MagisV2 v4.0.0.
+
+Download the file for your add-on and flash it onto the drone, or build it yourself from the add-on's **PlutoIde** folder.
+
 ---
 
 ## Repository Structure
@@ -49,16 +64,20 @@ This folder contains resources required for Blockly-based programming using Plut
 
 ```
 PlutoBlocks/
+├── addonname.plutoblocks
 ├── addonname.json
-├── addonname.pdf
 └── PlutoBlocksRef.png
 ```
 
 | File | Description |
 |------|-------------|
-| addonname.json | Blockly configuration file for the add-on |
-| addonname.pdf | Documentation for the add-on usage in PlutoBlocks |
-| PlutoBlocksRef.png | Reference image for block implementation |
+| addonname.plutoblocks | Ready-to-use PlutoBlocks project for the add-on; import it into PlutoBlocks to open the program |
+| addonname.json | The same block program in the earlier PlutoBlocks file format |
+| PlutoBlocksRef.png | Picture of the block program, for reference |
+
+- MiniClaw 2.0 has no .json file.
+- The IRShield picture is named `PlutoBlocks.png`.
+- Add-ons without a block program have only an empty `NoRef` file in this folder.
 
 ---
 
@@ -77,7 +96,9 @@ PlutoIde/
 | File | Description |
 |------|-------------|
 | PlutoPilot.cpp | Main source code file implementing the add-on functionality for PlutoIDE |
-| plutoide.ini | Project configuration file containing PlutoIDE project details |
+| plutoide.ini | Project configuration file: project code and target firmware version |
+
+X-Hybrid keeps these files in `PlutoIde/Advance Version/`.
 
 ---
 
@@ -86,7 +107,7 @@ PlutoIde/
 - Choose the add-on folder you want to work with.
 - Use the **PlutoBlocks** folder if you are working with Blockly-based programming.
 - Use the **PlutoIde** folder if you are developing using PlutoIDE on VS Code.
-
+- Download the add-on's .hex file from the [Releases](https://github.com/DronaAviation/MagisV2-Add-On/releases) page to flash it without building.
 
 ---
 
@@ -94,7 +115,7 @@ PlutoIde/
 
 All add-ons in this repository are designed to work with:
 
-- **MagisV2 Firmware**
+- **MagisV2 Firmware v4.0.0**
 - PlutoIDE Development Environment
 - PlutoBlocks Visual Programming Interface
 
