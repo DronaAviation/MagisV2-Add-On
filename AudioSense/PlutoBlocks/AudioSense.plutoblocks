@@ -1,0 +1,173 @@
+{
+  "exportVersion": 2,
+  "exportedAt": "2026-12-07T07:20:46.519Z",
+  "id": "be3ac0e2-7a4e-492e-96b8-4b5a57e63b9e",
+  "name": "Sound_wakeUP",
+  "description": "",
+  "board": "PrimusV5",
+  "language": "C++",
+  "blockCount": 15,
+  "createdAt": "2026-12-03T06:54:09.641Z",
+  "updatedAt": "2026-12-07T06:58:44.287Z",
+  "meta": {
+    "totalTimeSpent": 0
+  },
+  "workspacePayload": {
+    "blocklyJson": {
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "rx_config_func",
+            "id": "~)(bXIQOjY!WrBP?(ZWB",
+            "x": 40,
+            "y": 40,
+            "deletable": false,
+            "fields": {
+              "RX_MODE": "Rx_ESP"
+            }
+          },
+          {
+            "type": "pluto_on_start_loop",
+            "id": "_6Y[dZ,51G=}v?gzH8FG",
+            "x": 40,
+            "y": 150,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "blue_led_x2",
+                  "id": "swv7T`;L`TfEqLC[/dF8",
+                  "fields": {
+                    "STATE": "ON"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_loop",
+            "id": ".v]j3z4m1Fur.l0yd=d$",
+            "x": 294,
+            "y": 150,
+            "deletable": false,
+            "fields": {
+              "LoopTime": 100
+            },
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "controls_if",
+                  "id": "yWE5agf#GWf~8Z`]-;JD",
+                  "inputs": {
+                    "IF0": {
+                      "block": {
+                        "type": "logic_compare",
+                        "id": "C15pO0.?R214~%@m.ak`",
+                        "fields": {
+                          "OP": "GT"
+                        },
+                        "inputs": {
+                          "A": {
+                            "block": {
+                              "type": "adc_read_x2",
+                              "id": "nn{SL9B$0_#a.OVlUh/f",
+                              "fields": {
+                                "read_adc": "ADC_1"
+                              }
+                            }
+                          },
+                          "B": {
+                            "block": {
+                              "type": "math_number",
+                              "id": "=_qvZ0fQS1;-**Daj6U.",
+                              "fields": {
+                                "NUM": 130
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "DO0": {
+                      "block": {
+                        "type": "take_off_x2",
+                        "id": "Fc@V_(#*;dASqd?d.+#6",
+                        "fields": {
+                          "height": 150
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "pluto_monitor_print_x2_var",
+                      "id": "FC!JSo*_{2V{(iNX+w:w",
+                      "inputs": {
+                        "TEXT0": {
+                          "shadow": {
+                            "type": "pluto_monitor_print_x2_text_shadow",
+                            "id": "H4$)tb#gkD6t1(T/f(um",
+                            "fields": {
+                              "TEXT": "Sound"
+                            }
+                          }
+                        },
+                        "VAR0": {
+                          "block": {
+                            "type": "adc_read_x2",
+                            "id": "Cr`3|4/b`EqPC5DPm=3q",
+                            "fields": {
+                              "read_adc": "ADC_1"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "red_led_x2",
+                          "id": "e9]hq~[Rt5~sAb3H@;NV",
+                          "fields": {
+                            "STATE": "ON"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "green_led_x2",
+                              "id": "PU~-*0*)1,m,=F4Wq0/#",
+                              "fields": {
+                                "STATE": "ON"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_on_stop_loop",
+            "id": "pQPHA1j8o[@4nS-q,|3t",
+            "x": 40,
+            "y": 360,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "green_led_x2",
+                  "id": "l_{T)H^.!Ui0u2SRyYES",
+                  "fields": {
+                    "STATE": "ON"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "variables": []
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "exportVersion": 2,
+  "exportedAt": "2026-12-05T07:17:45.326Z",
+  "id": "f908cdcf-a17a-4fc6-a844-692307bd4859",
+  "name": "Smoke_buzz",
+  "description": "",
+  "board": "PrimusV5",
+  "language": "C++",
+  "blockCount": 14,
+  "createdAt": "2026-12-05T05:09:23.137Z",
+  "updatedAt": "2026-12-05T05:34:01.837Z",
+  "meta": {
+    "totalTimeSpent": 0
+  },
+  "workspacePayload": {
+    "blocklyJson": {
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "rx_config_func",
+            "id": "i3ZE}5X-.NhPOX|*3;Uq",
+            "x": 40,
+            "y": 40,
+            "deletable": false,
+            "fields": {
+              "RX_MODE": "Rx_ESP"
+            }
+          },
+          {
+            "type": "pluto_on_start_loop",
+            "id": "VH{lm[KE6Fv3T]qbWiV3",
+            "x": 40,
+            "y": 150,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "blue_led_x2",
+                  "id": "A3Uvs07HWN,uz13`ESHb",
+                  "fields": {
+                    "STATE": "ON"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_loop",
+            "id": "N`OoR9uaA210;EX1rtIn",
+            "x": 294,
+            "y": 150,
+            "deletable": false,
+            "fields": {
+              "LoopTime": 100
+            },
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "controls_if",
+                  "id": "1V(l(a`dc3ZuM($+Q-@k",
+                  "extraState": {
+                    "hasElse": true
+                  },
+                  "inputs": {
+                    "IF0": {
+                      "block": {
+                        "type": "logic_compare",
+                        "id": "8LRV)I@8k,gKt+a9_GH2",
+                        "fields": {
+                          "OP": "EQ"
+                        },
+                        "inputs": {
+                          "A": {
+                            "block": {
+                              "type": "gpio_read_x2",
+                              "id": ")C({)P6$MW3.auAZEQ`x",
+                              "fields": {
+                                "read_pin": "GPIO_2"
+                              }
+                            }
+                          },
+                          "B": {
+                            "block": {
+                              "type": "logic_boolean",
+                              "id": "X0E0hkn5|cLoeVweU+p=",
+                              "fields": {
+                                "BOOL": "FALSE"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "DO0": {
+                      "block": {
+                        "type": "Pin_10_x2",
+                        "id": "BO0iSO+)42!D.!f^q7W_",
+                        "fields": {
+                          "NAME": "GPIO_1",
+                          "STATE": "STATE_HIGH"
+                        }
+                      }
+                    },
+                    "ELSE": {
+                      "block": {
+                        "type": "Pin_10_x2",
+                        "id": "X*PK.a/jJo?5Mp}a%+U+",
+                        "fields": {
+                          "NAME": "GPIO_1",
+                          "STATE": "STATE_LOW"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "red_led_x2",
+                      "id": "Ku~?wK!i/59u]@yX0zZd",
+                      "fields": {
+                        "STATE": "ON"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "green_led_x2",
+                          "id": "k{qt=NujszCR_Cs7NXpg",
+                          "fields": {
+                            "STATE": "ON"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_on_stop_loop",
+            "id": "()BX~xM@?|~xVIs]~;Uh",
+            "x": 40,
+            "y": 360,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "green_led_x2",
+                  "id": "96jYPIkoK)iXV.3X|KJ{",
+                  "fields": {
+                    "STATE": "ON"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "variables": []
+    }
+  }
+}

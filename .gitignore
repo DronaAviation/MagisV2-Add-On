@@ -1,0 +1,5 @@
+# Built firmware: attached to GitHub Releases, not committed
+hex/
+
+# macOS folder metadata
+.DS_Store

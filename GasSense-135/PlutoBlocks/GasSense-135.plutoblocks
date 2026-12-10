@@ -1,0 +1,456 @@
+{
+  "exportVersion": 2,
+  "exportedAt": "2026-12-09T09:49:08.000Z",
+  "id": "a056f6ed-da15-49b5-a885-3a287f4c4e46",
+  "name": "AQI_meter",
+  "description": "",
+  "board": "PrimusV5",
+  "language": "C++",
+  "blockCount": 45,
+  "createdAt": "2026-12-09T09:49:08.000Z",
+  "updatedAt": "2026-12-09T09:49:08.000Z",
+  "meta": {
+    "totalTimeSpent": 0
+  },
+  "workspacePayload": {
+    "blocklyJson": {
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "rx_config_func",
+            "id": "!bq9/BBt1j79s=5pdJ|6",
+            "x": 40,
+            "y": 404,
+            "deletable": false,
+            "fields": {
+              "RX_MODE": "Rx_ESP"
+            }
+          },
+          {
+            "type": "pluto_on_start_loop",
+            "id": "j)JO4MNvP|*)KQmD9}l9",
+            "x": 198,
+            "y": 511,
+            "deletable": false
+          },
+          {
+            "type": "pluto_loop",
+            "id": "1;|SM7,l`}mv+Hgt0|+L",
+            "x": 471,
+            "y": 40,
+            "deletable": false,
+            "fields": {
+              "LoopTime": 100
+            },
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "controls_if",
+                  "id": "/=A)h-^Z)xy{!tZ4dET;",
+                  "extraState": {
+                    "elseIfCount": 3
+                  },
+                  "inputs": {
+                    "IF0": {
+                      "block": {
+                        "type": "logic_operation",
+                        "id": "U^4LI:SGLy]x*,[H1OnS",
+                        "fields": {
+                          "OP": "AND"
+                        },
+                        "inputs": {
+                          "A": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": "D@VBX?HC|=z^hPs5|]=g",
+                              "fields": {
+                                "OP": "GT"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "adc_read_x2",
+                                    "id": ")O9ybH`olo9|UCV3?!)l",
+                                    "fields": {
+                                      "read_adc": "ADC_1"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "tbI(f]6v!*CqSlfH0G-;",
+                                    "fields": {
+                                      "NUM": 80
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": "D^jR`+Y!Z2VJvVitnTh!",
+                              "fields": {
+                                "OP": "LT"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "adc_read_x2",
+                                    "id": "q,)eYfD=@^|~l}c:fAIr",
+                                    "fields": {
+                                      "read_adc": "ADC_1"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "XQUMQ{0|QLpU7:tCxjjQ",
+                                    "fields": {
+                                      "NUM": 800
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "IF1": {
+                      "block": {
+                        "type": "logic_operation",
+                        "id": "-]{$O%i2L[YPnUn~|Jr!",
+                        "fields": {
+                          "OP": "AND"
+                        },
+                        "inputs": {
+                          "A": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": "tx|rl%(6nDQ#Mdz2H81d",
+                              "fields": {
+                                "OP": "GT"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "adc_read_x2",
+                                    "id": "1yIvQVu|R~`A]!GsL@%y",
+                                    "fields": {
+                                      "read_adc": "ADC_1"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "tVyxP~DuD{;;cmR+h,a%",
+                                    "fields": {
+                                      "NUM": 800
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": "wb9vC3r/TzOg{P,|4n`6",
+                              "fields": {
+                                "OP": "LT"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "adc_read_x2",
+                                    "id": "8TPyw0=7$.|$Eb:NaJ)V",
+                                    "fields": {
+                                      "read_adc": "ADC_1"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "l]ekr*l~:5l7BlgJn{Dv",
+                                    "fields": {
+                                      "NUM": 2000
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "IF2": {
+                      "block": {
+                        "type": "logic_operation",
+                        "id": "-NGzu[_DeINR_Y;zf_8{",
+                        "fields": {
+                          "OP": "AND"
+                        },
+                        "inputs": {
+                          "A": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": "U6@X/epQiBK?fkq[Q0)P",
+                              "fields": {
+                                "OP": "GT"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "adc_read_x2",
+                                    "id": "l9ERuy$[.oDC)7u%,0}0",
+                                    "fields": {
+                                      "read_adc": "ADC_1"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": ";GD4dsa%V/U;}_dh5iFs",
+                                    "fields": {
+                                      "NUM": 2000
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": "w++QSyDX-;C.OW#DlIKu",
+                              "fields": {
+                                "OP": "LT"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "adc_read_x2",
+                                    "id": "(2kRIw:Lg%Y!CpyA!_j4",
+                                    "fields": {
+                                      "read_adc": "ADC_1"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "!)KOb-r1!b~q`Lu+nbKH",
+                                    "fields": {
+                                      "NUM": 3700
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "IF3": {
+                      "block": {
+                        "type": "logic_operation",
+                        "id": "$b0S}6V^#Jlm.{x^D{%,",
+                        "fields": {
+                          "OP": "AND"
+                        },
+                        "inputs": {
+                          "A": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": "Jt,;1vSI_|/)2NJO}3/V",
+                              "fields": {
+                                "OP": "GT"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "adc_read_x2",
+                                    "id": "ydV8AB9uponfTZMY{oFv",
+                                    "fields": {
+                                      "read_adc": "ADC_1"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "#~WRkIpUPzrP98_e{c1V",
+                                    "fields": {
+                                      "NUM": 3700
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": ";%XrxQiL5r+1`Z:@5E)h",
+                              "fields": {
+                                "OP": "LT"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "adc_read_x2",
+                                    "id": "AU#lAvF!TZ^^*O,AZG)j",
+                                    "fields": {
+                                      "read_adc": "ADC_1"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "MH(J7e{Qb8[R-Z(hB{|[",
+                                    "fields": {
+                                      "NUM": 4500
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "DO0": {
+                      "block": {
+                        "type": "red_led_x2",
+                        "id": "(0$[qJHsI6^^F7q0^{;P",
+                        "fields": {
+                          "STATE": "OFF"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "green_led_x2",
+                            "id": "0OFi(I0#jP0C8[dlR1SL",
+                            "fields": {
+                              "STATE": "ON"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "blue_led_x2",
+                                "id": "YQBW^k_JqJ##J)eDCPXQ",
+                                "fields": {
+                                  "STATE": "OFF"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "DO1": {
+                      "block": {
+                        "type": "red_led_x2",
+                        "id": "V}N.EOV*1t4kH[rAl+}[",
+                        "fields": {
+                          "STATE": "ON"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "green_led_x2",
+                            "id": "jWsM?8vfr)[PnPg:@1EP",
+                            "fields": {
+                              "STATE": "ON"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "blue_led_x2",
+                                "id": "O[)Xke}YAb7:5p*^eZ^3",
+                                "fields": {
+                                  "STATE": "OFF"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "DO2": {
+                      "block": {
+                        "type": "red_led_x2",
+                        "id": "vI.Yxc#^UNtO`](;?;?5",
+                        "fields": {
+                          "STATE": "ON"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "green_led_x2",
+                            "id": "Gsd})M-}se1ot@U0V1SM",
+                            "fields": {
+                              "STATE": "OFF"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "blue_led_x2",
+                                "id": "I:E;c7E#SfrS!}A4?m#B",
+                                "fields": {
+                                  "STATE": "ON"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "DO3": {
+                      "block": {
+                        "type": "red_led_x2",
+                        "id": "}K13XtBfo44Zqc|FKYxz",
+                        "fields": {
+                          "STATE": "ON"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "green_led_x2",
+                            "id": "1FaRqcl9/24@+WN)q(Ix",
+                            "fields": {
+                              "STATE": "OFF"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "blue_led_x2",
+                                "id": "G[nzuw)HeV_4Y.3T0F_R",
+                                "fields": {
+                                  "STATE": "OFF"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_on_stop_loop",
+            "id": "$I(8q=V4YT,6k.)F#m`A",
+            "x": 199,
+            "y": 681,
+            "deletable": false
+          }
+        ]
+      },
+      "variables": []
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "exportVersion": 2,
+  "exportedAt": "2026-12-07T07:20:50.111Z",
+  "id": "a362f670-6ac4-43f1-aaff-3a4be639f899",
+  "name": "IR_obstacle_avoider",
+  "description": "",
+  "board": "PrimusV5",
+  "language": "C++",
+  "blockCount": 15,
+  "createdAt": "2026-12-04T08:20:55.020Z",
+  "updatedAt": "2026-12-07T06:53:15.849Z",
+  "meta": {
+    "totalTimeSpent": 0
+  },
+  "workspacePayload": {
+    "blocklyJson": {
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "rx_config_func",
+            "id": "a!ChgUA4^q?}4z5kMu`o",
+            "x": 40,
+            "y": 40,
+            "deletable": false,
+            "fields": {
+              "RX_MODE": "Rx_ESP"
+            }
+          },
+          {
+            "type": "pluto_on_start_loop",
+            "id": "NI?]P2nv!M8!V6b}d%DA",
+            "x": 35,
+            "y": 136,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "set_timer",
+                  "id": "]MhRmg}?Uxh:xBgCeGC@",
+                  "fields": {
+                    "VAR": {
+                      "id": "1gz_Hw);%`BFowI#mKtZ"
+                    }
+                  },
+                  "inputs": {
+                    "TIME": {
+                      "shadow": {
+                        "type": "timer_slider",
+                        "id": "p5I`Q#iu.i@V7`6S@QWR",
+                        "fields": {
+                          "TIME": 1000
+                        }
+                      }
+                    },
+                    "REPEAT": {
+                      "shadow": {
+                        "type": "logic_boolean",
+                        "id": "Fj@I7,sEoR=3}.iBpF1:",
+                        "fields": {
+                          "BOOL": "TRUE"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_loop",
+            "id": ".kjy6!S(cG%m#_2#R%JA",
+            "x": 51,
+            "y": 336,
+            "deletable": false,
+            "fields": {
+              "LoopTime": 100
+            },
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "controls_if",
+                  "id": "m`;GHq[zfYuoBWPX:kFx",
+                  "extraState": {
+                    "hasElse": true
+                  },
+                  "inputs": {
+                    "IF0": {
+                      "block": {
+                        "type": "logic_operation",
+                        "id": "`#d#VlD#KB;3yJwlJvJ.",
+                        "fields": {
+                          "OP": "AND"
+                        },
+                        "inputs": {
+                          "A": {
+                            "block": {
+                              "type": "logic_compare",
+                              "id": "V#wUX4S-lABrWl2cACD9",
+                              "fields": {
+                                "OP": "EQ"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "gpio_read_x2",
+                                    "id": "}GH+Pc*s0^#y;7+sX1nh",
+                                    "fields": {
+                                      "read_pin": "GPIO_1"
+                                    }
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "s|Xmcs6e|Wxt0f*yL$s5",
+                                    "fields": {
+                                      "NUM": 0
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "B": {
+                            "block": {
+                              "type": "timer_check",
+                              "id": "XsaEz|cCt!bcyV9qSs,8",
+                              "fields": {
+                                "VAR": {
+                                  "id": "1gz_Hw);%`BFowI#mKtZ"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "DO0": {
+                      "block": {
+                        "type": "set_pitch_x2",
+                        "id": "Ghw7^Yg1b|6$wS*k#D$C",
+                        "inputs": {
+                          "rcValue": {
+                            "shadow": {
+                              "type": "rc_set",
+                              "id": "6N5MAW/,V0Bl[(RrXm87",
+                              "fields": {
+                                "rcValue": 1350
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "ELSE": {
+                      "block": {
+                        "type": "set_pitch_x2",
+                        "id": "ipn|PN:y2D$4Tn=_[O!N",
+                        "inputs": {
+                          "rcValue": {
+                            "shadow": {
+                              "type": "rc_set",
+                              "id": "P8]Zd)5!*b5Np=Hr$kgJ",
+                              "fields": {
+                                "rcValue": 1000
+                              }
+                            },
+                            "block": {
+                              "type": "rc_pitch_x2",
+                              "id": "0L5vX-jt/EfX-YN=m@G,"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_on_stop_loop",
+            "id": "3dw~vQ9p{6`f}Hbbz{e9",
+            "x": 689,
+            "y": 49,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "reset_timer",
+                  "id": "r}oQ$cF}?@fA$y]:4R?u",
+                  "fields": {
+                    "VAR": {
+                      "id": "1gz_Hw);%`BFowI#mKtZ"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "variables": [
+        {
+          "name": "Timer1",
+          "id": "1gz_Hw);%`BFowI#mKtZ",
+          "type": "Interval"
+        }
+      ]
+    }
+  }
+}

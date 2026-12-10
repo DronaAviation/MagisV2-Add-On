@@ -1,64 +1,62 @@
 // Do not remove the include below
 #include "PlutoPilot.h"
 
-/*
- * Laser-tag input on GPIO_1 — works with active-high OR active-low sensors.
- *
- * In plutoInit we read the sensor's idle level once: whatever it reads with no
- * laser present is "no hit", the opposite level is a "hit". Then plutoLoop just
- * fires takeoff once when a hit appears.
- */
-
-#define LASER_PIN   GPIO_1
-#define TAKEOFF_CM  170
-
-static bool idleLevel = false;  // pin level that means "no hit"
-static bool tookOff   = false;
-
 /**
- * Configures Pluto's receiver to use PPM or default ESP mode; activate the line matching your setup.
- * AUX channel configurations is only for PPM recievers if no custom configureMode function is called this are the default setup
- * ARM mode : Rx_AUX2, range 1300 to 2100
- * ANGLE mode : Rx_AUX2, range 900 to 2100
- * BARO mode : Rx_AUX3, range 1300 to 2100
- * MAG mode : Rx_AUX1, range 900 to 1300
- * HEADFREE mode : Rx_AUX1, range 1300 to 1700
- * DEV mode : Rx_AUX4, range 1500 to 2100
+ * Configures Pluto's receiver mode.
+ * AUX channel configurations for ELRS:
+ * ARM mode      : Rx_AUX1, range 1300 to 2100 (2-pos switch)
+ * ANGLE mode    : Rx_AUX2, range 1300 to 2100 (3-pos switch: mid+high = ANGLE, low = ACRO)
+ * MAG mode      : Rx_AUX3, range 1500 to 2100
+ * DEV mode      : Rx_AUX4, range 1500 to 2100
+ * ALT HOLD / THROTTLE mode : Rx_AUX5, range 1500 to 2100
+ *                            (2-pos switch: low = THROTTLE mode, high = ALT HOLD mode)
  */
 void plutoRxConfig ( void ) {
-  // Receiver mode: Uncomment one line for ESP or CAM or PPM setup.
+  // Receiver mode: Uncomment one line matching your setup.
   Receiver_Mode ( Rx_ESP );    // Onboard ESP
   // Receiver_Mode ( Rx_CAM );    // WiFi CAMERA
   // Receiver_Mode ( Rx_PPM );    // PPM based
+  // Receiver_Mode ( Rx_ELRS );      // ExpressLRS (CRSF) on USART1
 }
+
+// LaserTag: works with active-low and active-high laser sensors on GPIO_1.
+// plutoInit reads the sensor's level once at power-up, with no laser on the dome: that is
+// the idle level. A laser hit is the opposite level. On a hit, Pluto takes off and then
+// flies on RC commands.
+#define TAKEOFF_HEIGHT 170    // take-off height in cm
+
+static bool idle_level;    // GPIO_1 level with no laser on the dome
 
 // The setup function is called once at Pluto's hardware startup
 void plutoInit ( void ) {
-  // Pull-down so a disconnected pin reads LOW (never a false hit).
-  Peripheral_Init ( LASER_PIN, INPUT_PULL_DOWN );
-
-  // Detect the sensor type: read its idle level now (no laser at power-up).
-  idleLevel = Peripheral_Read ( LASER_PIN );
+  // Add your hardware initialization code here
+  setUserLoopFrequency ( 100 );                   // run plutoLoop every 100 ms
+  Peripheral_Init ( GPIO_1, INPUT_PULL_DOWN );    // laser sensor output; an unplugged pin reads LOW
+  idle_level = Peripheral_Read ( GPIO_1 );        // keep lasers off the dome at power-up
 }
 
 // The function is called once before plutoLoop when you activate Developer Mode
 void onLoopStart ( void ) {
   // do your one time stuffs here
-  tookOff = false;
+  Set_LED ( STATUS, OFF );
+  Set_LED ( BLUE, ON );    // program started, waiting for a laser hit
 }
 
 // The loop function is called in an endless loop
 void plutoLoop ( void ) {
-  // A hit is any level different from the idle level we read in plutoInit.
-  bool hit = ( Peripheral_Read ( LASER_PIN ) != idleLevel );
-
-  if ( hit && !tookOff ) {
-    Command_TakeOff ( TAKEOFF_CM );
-    tookOff = true;
+  // Laser hit: GPIO_1 is at the opposite of its idle level
+  if ( Peripheral_Read ( GPIO_1 ) != idle_level ) {
+    Command_TakeOff ( TAKEOFF_HEIGHT );
   }
+
+  // Yellow (RED + GREEN): Developer Mode loop is running
+  Set_LED ( RED, ON );
+  Set_LED ( GREEN, ON );
 }
 
 // The function is called once after plutoLoop when you deactivate Developer Mode
 void onLoopFinish ( void ) {
   // do your cleanup stuffs here
+  Set_LED ( GREEN, ON );    // program stopped
+  Set_LED ( STATUS, ON );
 }
