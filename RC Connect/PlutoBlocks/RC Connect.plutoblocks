@@ -1,0 +1,59 @@
+{
+  "exportVersion": 2,
+  "exportedAt": "2026-12-21T04:48:41.000Z",
+  "id": "52abd76d-944f-47df-87a3-0a685e761925",
+  "name": "RC Connect",
+  "description": "",
+  "board": "PrimusV5",
+  "language": "C++",
+  "blockCount": 4,
+  "createdAt": "2026-12-21T04:48:41.000Z",
+  "updatedAt": "2026-12-21T04:48:41.000Z",
+  "meta": {
+    "totalTimeSpent": 0
+  },
+  "workspacePayload": {
+    "blocklyJson": {
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "rx_config_func",
+            "id": "Poxh.,9jj8j{3=O`fk:/",
+            "x": 40,
+            "y": 40,
+            "deletable": false,
+            "fields": {
+              "RX_MODE": "Rx_PPM"
+            }
+          },
+          {
+            "type": "pluto_on_start_loop",
+            "id": "gH%MhQhcEX2$cPhHjO(K",
+            "x": 40,
+            "y": 150,
+            "deletable": false
+          },
+          {
+            "type": "pluto_loop",
+            "id": "vV[Ce8i;wxM~5j-D%o8p",
+            "x": 254,
+            "y": 150,
+            "deletable": false,
+            "fields": {
+              "LoopTime": 100
+            }
+          },
+          {
+            "type": "pluto_on_stop_loop",
+            "id": "*fd+E]]0gVWzJ:{A;550",
+            "x": 40,
+            "y": 330,
+            "deletable": false
+          }
+        ]
+      },
+      "variables": []
+    }
+  }
+}

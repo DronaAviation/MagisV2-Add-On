@@ -28,8 +28,8 @@ Each add-on has a unique 8-character project code with prefix **X2_**. The same 
 | X-Hybrid | X2_XHYBD | — |
 | GlowLite | X2_GLITE | Yes |
 | Hooter | X2_HOOTR | Yes |
-| RC Connect | X2_RxPPM | — |
-| UVSense | X2_UVSEN | — |
+| RC Connect | X2_RxPPM | Yes |
+| UVSense | X2_UVSEN | Yes |
 
 Each add-on's folder is named after the add-on, except IRShield, whose folder is `IR_sensor`.
 
@@ -75,7 +75,7 @@ PlutoBlocks/
 | addonname.json | The same block program in the earlier PlutoBlocks file format |
 | PlutoBlocksRef.png | Picture of the block program, for reference |
 
-- MiniClaw 2.0 has no .json file.
+- MiniClaw 2.0, RC Connect and UVSense have no .json file.
 - The IRShield picture is named `PlutoBlocks.png`.
 - Add-ons without a block program have only an empty `NoRef` file in this folder.
 
