@@ -1,14 +1,14 @@
 {
   "exportVersion": 2,
-  "exportedAt": "2026-12-05T06:04:43.107Z",
+  "exportedAt": "2026-12-30T13:04:49.000Z",
   "id": "9fcab53d-d48a-4890-980b-b2f08db28923",
   "name": "Buzz...Buzz....",
   "description": "",
   "board": "PrimusV5",
   "language": "C++",
-  "blockCount": 11,
+  "blockCount": 12,
   "createdAt": "2026-12-03T06:10:39.791Z",
-  "updatedAt": "2026-12-03T07:30:42.765Z",
+  "updatedAt": "2026-12-30T13:04:49.000Z",
   "meta": {
     "totalTimeSpent": 0
   },
@@ -145,6 +145,16 @@
                   "fields": {
                     "VAR": {
                       "id": "GnY)c:^Ipe3pGY:az)pr"
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "Pin_10_x2",
+                      "id": "HooterStopPin10Low01",
+                      "fields": {
+                        "NAME": "GPIO_1",
+                        "STATE": "STATE_LOW"
+                      }
                     }
                   }
                 }
