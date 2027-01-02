@@ -24,7 +24,7 @@ Each add-on has a unique 8-character project code with prefix **X2_**. The same 
 | SkyBanner | X2_SKYBN | — |
 | AudioSense | X2_AUDSN | Yes |
 | LightSense | X2_LGTSN | Yes |
-| X-Ranging | X2_XRANG | — |
+| X-Ranging | X2_XRANG | Yes |
 | X-Hybrid | X2_XHYBD | — |
 | X-Rover | X2_XROVR | — |
 | Hovercraft | X2_HOVER | — |
@@ -82,7 +82,7 @@ PlutoBlocks/
 | addonname.json | The same block program in the earlier PlutoBlocks file format |
 | PlutoBlocksRef.png | Picture of the block program, for reference |
 
-- MiniClaw 2.0, RC Connect and UVSense have no .json file.
+- MiniClaw 2.0, RC Connect, UVSense and X-Ranging have no .json file.
 - The IRShield picture is named `PlutoBlocks.png`.
 - Add-ons without a block program have only an empty `NoRef` file in this folder.
 

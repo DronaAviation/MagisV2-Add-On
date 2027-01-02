@@ -1,0 +1,98 @@
+{
+  "exportVersion": 2,
+  "exportedAt": "2026-12-21T05:34:06.000Z",
+  "id": "53403c3a-1fc7-4414-9a1f-c9b1eb009ab3",
+  "name": "X-Ranging",
+  "description": "",
+  "board": "PrimusX2",
+  "language": "C++",
+  "blockCount": 7,
+  "createdAt": "2026-12-21T05:34:06.000Z",
+  "updatedAt": "2026-12-21T05:34:06.000Z",
+  "meta": {
+    "totalTimeSpent": 0
+  },
+  "workspacePayload": {
+    "blocklyJson": {
+      "blocks": {
+        "languageVersion": 0,
+        "blocks": [
+          {
+            "type": "rx_config_func",
+            "id": "XZJY7Z9/ksl[yF/p#`|/",
+            "x": 40,
+            "y": 40,
+            "deletable": false,
+            "fields": {
+              "RX_MODE": "Rx_ESP"
+            }
+          },
+          {
+            "type": "pluto_on_start_loop",
+            "id": "1y_L$R9aR*ru8czi0^gJ",
+            "x": 40,
+            "y": 150,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "xranging_init_oa",
+                  "id": "!xp2|?Gyxv7=_}+.cW:,",
+                  "fields": {
+                    "LASER1": "LEFT",
+                    "LASER2": "RIGHT",
+                    "LASER3": "FRONT",
+                    "LASER4": "BACK"
+                  },
+                  "inputs": {
+                    "AVOID_DIST": {
+                      "shadow": {
+                        "type": "math_number",
+                        "id": "fAd[^(G,C*jEN7VI=m3|",
+                        "fields": {
+                          "NUM": 50
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "xranging_enable_oa",
+                      "id": "u,TB+@v3}7IA~Wd5mU!E"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "pluto_loop",
+            "id": "Rro+7p}c,`QP;`adbR4x",
+            "x": 864,
+            "y": 150,
+            "deletable": false,
+            "fields": {
+              "LoopTime": 100
+            }
+          },
+          {
+            "type": "pluto_on_stop_loop",
+            "id": "j[SVGoHvMO`uxzv4;1k|",
+            "x": 40,
+            "y": 454,
+            "deletable": false,
+            "inputs": {
+              "FUNCTION_BODY": {
+                "block": {
+                  "type": "xranging_disable_oa",
+                  "id": "oAXnnfUJc)LD[.(*?,)h"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "variables": []
+    }
+  }
+}
