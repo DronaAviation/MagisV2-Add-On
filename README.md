@@ -26,12 +26,19 @@ Each add-on has a unique 8-character project code with prefix **X2_**. The same 
 | LightSense | X2_LGTSN | Yes |
 | X-Ranging | X2_XRANG | — |
 | X-Hybrid | X2_XHYBD | — |
+| X-Rover | X2_XROVR | — |
+| Hovercraft | X2_HOVER | — |
 | GlowLite | X2_GLITE | Yes |
 | Hooter | X2_HOOTR | Yes |
 | RC Connect | X2_RxPPM | Yes |
 | UVSense | X2_UVSEN | Yes |
 
 Each add-on's folder is named after the add-on, except IRShield, whose folder is `IR_sensor`.
+
+**X-Rover** uses motor ports M1 (left wheel) and M2 (right wheel).
+
+**Hovercraft** uses M5 and M8 (lift), M6 (left thrust) and M7 (right thrust). It has no reverse.  
+Keep the arm switch off and hold the craft down: both lift fans go to full power as soon as Developer Mode turns on.
 
 ---
 
