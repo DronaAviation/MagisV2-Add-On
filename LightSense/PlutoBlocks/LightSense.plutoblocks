@@ -4,7 +4,7 @@
   "id": "d55b69e0-ad6b-490b-9b7b-5db420432bd9",
   "name": "LDR_lander",
   "description": "",
-  "board": "PrimusV5",
+  "board": "PrimusX2",
   "language": "C++",
   "blockCount": 18,
   "createdAt": "2026-12-04T11:18:41.001Z",

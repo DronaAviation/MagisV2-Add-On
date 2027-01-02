@@ -4,7 +4,7 @@
   "id": "a362f670-6ac4-43f1-aaff-3a4be639f899",
   "name": "IR_obstacle_avoider",
   "description": "",
-  "board": "PrimusV5",
+  "board": "PrimusX2",
   "language": "C++",
   "blockCount": 15,
   "createdAt": "2026-12-04T08:20:55.020Z",

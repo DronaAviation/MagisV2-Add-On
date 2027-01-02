@@ -4,7 +4,7 @@
   "id": "522bd218-44b0-456a-8926-29653bf32563",
   "name": "Laser_Up",
   "description": "",
-  "board": "PrimusV5",
+  "board": "PrimusX2",
   "language": "C++",
   "blockCount": 13,
   "createdAt": "2026-12-03T09:34:11.728Z",

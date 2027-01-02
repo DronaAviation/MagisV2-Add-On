@@ -4,7 +4,7 @@
   "id": "205844e4-4015-4d6f-bca9-578e6250fa99",
   "name": "flame_wakeUP",
   "description": "",
-  "board": "PrimusV5",
+  "board": "PrimusX2",
   "language": "C++",
   "blockCount": 9,
   "createdAt": "2026-12-04T06:37:48.240Z",

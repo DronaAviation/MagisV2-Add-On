@@ -4,7 +4,7 @@
   "id": "eb9c22b8-8f5b-4d26-b253-fe221301edfc",
   "name": "LED_glow",
   "description": "",
-  "board": "PrimusV5",
+  "board": "PrimusX2",
   "language": "C++",
   "blockCount": 24,
   "createdAt": "2026-12-03T06:34:10.250Z",

@@ -4,7 +4,7 @@
   "id": "7436e50e-2f51-42ad-a3bc-dc3629a47b7d",
   "name": "Smoke_buzz",
   "description": "",
-  "board": "PrimusV5",
+  "board": "PrimusX2",
   "language": "C++",
   "blockCount": 14,
   "createdAt": "2026-12-05T05:41:11.038Z",

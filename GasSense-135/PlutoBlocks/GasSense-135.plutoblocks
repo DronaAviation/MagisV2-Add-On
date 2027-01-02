@@ -4,7 +4,7 @@
   "id": "a056f6ed-da15-49b5-a885-3a287f4c4e46",
   "name": "AQI_meter",
   "description": "",
-  "board": "PrimusV5",
+  "board": "PrimusX2",
   "language": "C++",
   "blockCount": 45,
   "createdAt": "2026-12-09T09:49:08.000Z",

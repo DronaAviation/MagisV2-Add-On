@@ -4,7 +4,7 @@
   "id": "52abd76d-944f-47df-87a3-0a685e761925",
   "name": "RC Connect",
   "description": "",
-  "board": "PrimusV5",
+  "board": "PrimusX2",
   "language": "C++",
   "blockCount": 4,
   "createdAt": "2026-12-21T04:48:41.000Z",

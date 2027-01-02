@@ -4,7 +4,7 @@
   "id": "3f98d299-bafb-404e-96c7-92b74c990650",
   "name": "UVSense",
   "description": "",
-  "board": "PrimusV5",
+  "board": "PrimusX2",
   "language": "C++",
   "blockCount": 14,
   "createdAt": "2026-12-21T04:48:41.000Z",

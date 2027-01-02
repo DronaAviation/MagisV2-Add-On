@@ -4,7 +4,7 @@
   "id": "20870ac5-e884-425c-a380-a0037c8ec5f3",
   "name": "MiniClaw",
   "description": "",
-  "board": "PrimusV5",
+  "board": "PrimusX2",
   "language": "C++",
   "blockCount": 10,
   "createdAt": "2026-12-03T11:20:39.244Z",

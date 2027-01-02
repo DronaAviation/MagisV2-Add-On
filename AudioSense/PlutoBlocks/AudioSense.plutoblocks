@@ -4,7 +4,7 @@
   "id": "be3ac0e2-7a4e-492e-96b8-4b5a57e63b9e",
   "name": "Sound_wakeUP",
   "description": "",
-  "board": "PrimusV5",
+  "board": "PrimusX2",
   "language": "C++",
   "blockCount": 15,
   "createdAt": "2026-12-03T06:54:09.641Z",
