@@ -1,0 +1,77 @@
+{
+  "version": "v4.0.0",
+  "firmwares": {
+    "X2_AUDSN": {
+      "filename": "X2_AUDSN_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_AUDSN_4.0.0.hex"
+    },
+    "X2_FLMSN": {
+      "filename": "X2_FLMSN_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_FLMSN_4.0.0.hex"
+    },
+    "X2_GLITE": {
+      "filename": "X2_GLITE_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_GLITE_4.0.0.hex"
+    },
+    "X2_GS002": {
+      "filename": "X2_GS002_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_GS002_4.0.0.hex"
+    },
+    "X2_GS006": {
+      "filename": "X2_GS006_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_GS006_4.0.0.hex"
+    },
+    "X2_GS135": {
+      "filename": "X2_GS135_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_GS135_4.0.0.hex"
+    },
+    "X2_HOOTR": {
+      "filename": "X2_HOOTR_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_HOOTR_4.0.0.hex"
+    },
+    "X2_HOVER": {
+      "filename": "X2_HOVER_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_HOVER_4.0.0.hex"
+    },
+    "X2_IRSHD": {
+      "filename": "X2_IRSHD_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_IRSHD_4.0.0.hex"
+    },
+    "X2_LASRT": {
+      "filename": "X2_LASRT_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_LASRT_4.0.0.hex"
+    },
+    "X2_LGTSN": {
+      "filename": "X2_LGTSN_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_LGTSN_4.0.0.hex"
+    },
+    "X2_MCLAW": {
+      "filename": "X2_MCLAW_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_MCLAW_4.0.0.hex"
+    },
+    "X2_RxPPM": {
+      "filename": "X2_RxPPM_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_RxPPM_4.0.0.hex"
+    },
+    "X2_SKYBN": {
+      "filename": "X2_SKYBN_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_SKYBN_4.0.0.hex"
+    },
+    "X2_UVSEN": {
+      "filename": "X2_UVSEN_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_UVSEN_4.0.0.hex"
+    },
+    "X2_XHYBD": {
+      "filename": "X2_XHYBD_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_XHYBD_4.0.0.hex"
+    },
+    "X2_XRANG": {
+      "filename": "X2_XRANG_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_XRANG_4.0.0.hex"
+    },
+    "X2_XROVR": {
+      "filename": "X2_XROVR_4.0.0.hex",
+      "url": "https://github.com/DronaAviation/MagisV2-Add-On/releases/download/v4.0.0/X2_XROVR_4.0.0.hex"
+    }
+  }
+}

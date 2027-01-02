@@ -1,0 +1,47 @@
+name: Update addons.json
+
+# The PlutoController apps read addons.json from the main branch to find the newest add-on
+# builds. Publishing a release updates it; to redo it by hand, run this workflow with a tag.
+
+on:
+  release:
+    types: [released]   # published as a full release; pre-releases and drafts are left out
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release tag, for example v4.0.0'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency: update-addons-json
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Update addons.json
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" > "$RUNNER_TEMP/release.json"
+          bash .github/scripts/update-addons-json.sh "$RUNNER_TEMP/release.json"
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add addons.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "Update addons.json for $TAG"
+          git pull --rebase origin main
+          git push origin HEAD:main
